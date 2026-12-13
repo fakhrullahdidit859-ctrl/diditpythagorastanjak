@@ -214,7 +214,7 @@
       lines.push('RENCANA PEMBELAJARAN: STATION ROTATION', '', 'Mata pelajaran : Matematika', 'Kelas          : ' + kLabel(k), 'Topik          : ' + (d.tp || '-'), 'Model          : Station Rotation (' + S + ' stasiun x ' + d.dur + ' menit)', 'Alokasi waktu  : ' + (tot + 20) + ' menit (pembukaan 10, rotasi ' + tot + ', penutup 10)', '', 'TUJUAN PEMBELAJARAN', d.tj || '(isi tujuan pembelajaran)', '', 'LANGKAH PEMBELAJARAN', '1. Pembukaan (10 menit): salam, apersepsi, pembagian kelompok, penjelasan aturan rotasi dan tanda bel.', '2. Kegiatan inti, rotasi stasiun (' + tot + ' menit):');
       d.st.forEach((_, r) => { lines.push('   Rotasi ' + (r + 1) + ' (' + d.dur + ' menit)'); d.g.forEach((g, gi) => { const s = stOf(d, gi, r); lines.push('     ' + g.n + ' -> Stasiun ' + s.i + ' ' + s.n + ' (' + JENIS[s.j] + '). ' + s.t); }); });
       lines.push('3. Penutup (10 menit): refleksi (menu Refleksi), tiket keluar berupa kuis singkat, penyimpulan bersama.', '', 'PENILAIAN');
-      d.st.forEach(s => lines.push('- Stasiun ' + s.i + ' ' + s.n + ': ' + (s.j === 'p' ? 'ceklis puzzle fisik di aplikasi (otomatis ke Rekap Nilai)' : s.j === 'o' ? (s.r === 'misi_mandiri' ? 'nilai misi mandiri otomatis (baca 10, video 10, eksplorasi 20, kuis 60%)' : 'nilai kuis dan game tercatat di aplikasi; guru mengisi nilai stasiun') : s.j === 'g' ? 'pengamatan dan tanya jawab oleh guru' : 'rubrik hasil kerja kelompok (LKPD)')));
+      d.st.forEach(s => lines.push('- Stasiun ' + s.i + ' ' + s.n + ': ' + (s.j === 'p' ? 'ceklis puzzle fisik di aplikasi (otomatis ke Rekap Nilai)' : s.j === 'o' ? (s.r === 'misi_mandiri' ? 'nilai misi mandiri otomatis (baca 10, video 10, eksplorasi 20, kuis 60% dari skor)' : 'nilai kuis dan game tercatat di aplikasi; guru mengisi nilai stasiun') : s.j === 'g' ? 'pengamatan dan tanya jawab oleh guru' : 'rubrik hasil kerja kelompok (LKPD)')));
       lines.push('Nilai stasiun dicatat guru di Station Rotation, tab Nilai, dan muncul di Rekap Nilai (kolom Nilai Stasiun).');
       return lines.join('\n');
     };
@@ -569,7 +569,7 @@
     };
     return {
       html: '<div class="wrap narrow pp-st"><div class="panel fill pad rt scrollbox" id="msBox"><div id="msA"></div><div id="msV" hidden></div><div id="msB"></div></div></div>',
-      unmount() { pauseVid(); stop && stop(); clearInterval(iv); unlisten(bag); root = null; },
+      unmount() { pauseVid(); stop && stop(); clearInterval(iv); unlisten(bag); root = null; }
       mount(r) {
         root = r; setTitle('Stasiun 1: Misi Mandiri');
         listen(bag, r, 'click', e => { const b = e.target.closest('[data-ms]'); if (b) act(b.dataset.ms); });
@@ -897,7 +897,7 @@
     return {
       html: '<div class="wrap narrow pp-st"><div class="panel fill pad rt scrollbox"><div class="ab-head"><div><h2 class="h-title" style="margin:0">Stasiun Pembelajaran</h2><p class="small" style="margin:0">Pilih stasiun yang sedang kamu kerjakan.</p></div></div>' +
         '<div class="hub-grid">' +
-        card('misi_mandiri', '📖', 'Stasiun 1', 'Misi belajar mandiri: baca, video, eksplorasi, kuis') +
+        card('misi_mandiri', '📖', 'Stasiun 1', 'Misi belajar mandiri: baca, video, eksplorasi, kuis')
         card('puzzle_stasiun', '🧩', 'Stasiun 2', 'Puzzle fisik: unduh PDF, ceklis, nama kelompok') +
         card('lkpd_detektif', '🕵️', 'Stasiun 3', 'LKPD Detektif: kartu dan nilai kelompok') + '</div>' +
         '<div class="row"><button class="btn green" data-go="' + (isGuru() ? 'rotasi' : 'stasiun') + '">' + (isGuru() ? 'Buka Station Rotation' : 'Stasiun Saya') + '</button></div></div></div>',
