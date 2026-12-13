@@ -52,3 +52,8 @@
 .x3 .x3-guide li span{display:block;font-size:.84rem;line-height:1.4;color:#3a2012}
 .x3 .x3-guide em{font-style:normal;font-weight:800;color:#8f4c30}
 .x3 .x3-gnote{margin:0;padding:8px 11px;border:2px dashed #e0a43a;border-radius:12px;background:#ffe9b0;font-size:.8rem;font-weight:700;color:#5a3a1c}
+/* klik menembus gambar kartu: isi SVG diganti tiap 40ms sehingga klik di atasnya hilang */
+.x3-card .x3-art,.x3-card .x3-art *{pointer-events:none}
+/* tombol hapus di Rekap */
+.rk-del{border:1px solid #a53a2c;background:#ffe1da;border-radius:6px;padding:0 4px;cursor:pointer;font-size:.72rem;line-height:1.5}
+.btn.rk-delall{background:linear-gradient(#ff7b6b,#c83a2e);color:#fff}

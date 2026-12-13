@@ -55,3 +55,5 @@ body[data-screen="absen"] #abRoot:has(#abList) .ab-body{grid-column:1/-1;grid-ro
 .abz-set .ab-f .pp-pick{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:4px 6px;font-size:.74rem;gap:4px}
 .abz-set .ab-f .pp-pick .pp-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .abz-set .ab-f .pp-pick i{flex:none;font-size:.66rem}
+/* Tanggal dan Kelas SMP selebar panel agar nama kelas terbaca */
+.abz-set .ab-bar{grid-template-columns:minmax(0,1fr)}
