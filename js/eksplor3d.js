@@ -27,6 +27,7 @@
   function lsSaveQR(arr) { try { localStorage.setItem(LS_QR, JSON.stringify(arr)); } catch(e) {} }
   const okUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; } };
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const qrFile = it => 'QR ' + (String(it.t || '').replace(/[^\p{L}\p{N} _-]+/gu, ' ').replace(/\s+/g, ' ').trim() || 'AR') + (/^data:image\/png|\.png$/i.test(it.i) ? '.png' : '.jpg');
   const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const canEditLinks = () => GR() || !C().online();           // tanpa server = perangkat pribadi
   const mqLand = () => { try { return matchMedia('(orientation: landscape) and (max-height: 520px)').matches; } catch (e) { return false; } };
@@ -193,7 +194,7 @@
           const mine = it => it.b === PPNet.id();
           const paint = () => {
             cnt.textContent = list.length + ' QR';
-            g.innerHTML = list.length ? list.slice(0, limit).map(it => `<button class="x3-qr" data-id="${it.id}" aria-label="Buka QR ${esc(it.t)}"><img src="${it.i}" alt="Kode QR ${esc(it.t)}" loading="lazy"><span>${esc(it.t)}</span></button>`).join('') + (list.length > limit ? '<button class="btn sm x3-more" id="x3More">Tampilkan lebih banyak</button>' : '') : '<p class="small" style="grid-column:1/-1;text-align:center">Belum ada QR. Tekan “Unggah QR” untuk menambahkan.</p>';
+            g.innerHTML = list.length ? list.slice(0, limit).map(it => `<div class="x3-cell"><button class="x3-qr" data-id="${it.id}" aria-label="Buka QR ${esc(it.t)}"><img src="${it.i}" alt="Kode QR ${esc(it.t)}" loading="lazy"><span>${esc(it.t)}</span></button><a class="x3-dl" href="${esc(it.i)}" download="${esc(qrFile(it))}" aria-label="Unduh QR ${esc(it.t)}">⬇ Unduh</a></div>`).join('') + (list.length > limit ? '<button class="btn sm x3-more" id="x3More">Tampilkan lebih banyak</button>' : '') : '<p class="small" style="grid-column:1/-1;text-align:center">Belum ada QR. Tekan “Unggah QR” untuk menambahkan.</p>';
             const m = PP.$('#x3More', g); if (m) m.onclick = () => { limit += 48; paint(); };
           };
           const sync = async () => {
@@ -228,7 +229,7 @@
           g.onclick = e => {
             const b = e.target.closest('.x3-qr'); if (!b) return; const it = cache[b.dataset.id]; if (!it) return; const can = mine(it) || GR();
             PP.ui.modal(`<h3 id="x3MT">${esc(it.t)}</h3><div class="x3-big"><img src="${it.i}" alt="Kode QR ${esc(it.t)}"></div><p class="small muted" style="margin:2px 0">Diunggah oleh ${esc(it.bn || 'siswa')}${it.u ? ' · ' + esc(host(it.u)) : ''}. Arahkan kamera HP ke gambar ini untuk memindai.</p>
-              <div class="row end">${it.u ? `<a class="btn gold" href="${esc(it.u)}" target="_blank" rel="noopener noreferrer">Buka tautan</a>` : ''}<a class="btn" href="${it.i}" download="qr_${esc(it.t)}.jpg">Unduh</a><button class="btn blue" id="x3Save" title="Simpan ke perangkat ini">💾 Simpan Lokal</button>${can ? '<button class="btn" id="x3Ren">Ganti nama</button><button class="btn red" id="x3Del">Hapus</button>' : ''}<button class="btn" data-close>Tutup</button></div>`);
+              <div class="row end">${it.u ? `<a class="btn gold" href="${esc(it.u)}" target="_blank" rel="noopener noreferrer">Buka tautan</a>` : ''}<a class="btn" href="${esc(it.i)}" download="${esc(qrFile(it))}">Unduh</a><button class="btn blue" id="x3Save" title="Simpan ke perangkat ini">💾 Simpan Lokal</button>${can ? '<button class="btn" id="x3Ren">Ganti nama</button><button class="btn red" id="x3Del">Hapus</button>' : ''}<button class="btn" data-close>Tutup</button></div>`);
             const sv = PP.$('#x3Save'); if (sv) sv.onclick = () => { const local = lsGetQR(); if (!local.some(x => x.id === it.id)) { local.push(it); lsSaveQR(local); } PP.ui.toast('✅ QR tersimpan di perangkat ini. Akan tetap ada meski ganti hosting.'); };
             const d = PP.$('#x3Del'); if (d) d.onclick = async () => { await C().del('qr/' + it.id); delete cache[it.id]; const local = lsGetQR().filter(x => x.id !== it.id); lsSaveQR(local); PP.ui.close(); sync(); };
             const r = PP.$('#x3Ren'); if (r) r.onclick = () => { PP.ui.close(); PP.ui.modal(`<h3>Nama QR</h3><input id="x3N" class="ab-inp" maxlength="60" value="${esc(it.t)}"><div class="row end"><button class="btn" data-close>Batal</button><button class="btn green" id="x3Ok">Simpan</button></div>`); PP.$('#x3Ok').onclick = async () => { const v = PP.$('#x3N').value.trim().slice(0, 60); if (v) { await C().put('qr/' + it.id + '/t', v); it.t = v; } PP.ui.close(); paint(); }; };
@@ -236,13 +237,13 @@
         };
 
         const vHelp = () => {
-          root.innerHTML = `${head('Panduan 3D Nyata', '3d')}<div class="x3-body scrollbox"><ol class="x3-steps">
-            <li><b>Jalankan.</b> Tekan <em>Jalankan 3D Nyata</em>. Tautan terbuka di tab baru, yaitu halaman Assembler Edu.</li>
-            <li><b>Pakai HP?</b> Buka tab <em>Kode QR</em>, tekan QR yang diinginkan, lalu pindai dengan kamera HP lain atau tekan <em>Buka tautan</em>.</li>
-            <li><b>Guru</b> masuk dengan PIN di <em>Atur Tautan</em> untuk menambah dan memilih tautan aktif. Semua siswa langsung memakai tautan itu.</li>
-            <li><b>Unggah QR</b> bisa dilakukan siapa saja dan sebanyak apa pun. Yang bisa menghapus: pengunggah atau guru.</li>
-            <li>Kembali ke <em>Eksplorasi dengan Edukasi</em> untuk Geser Sisi sampai Jalur Belajar.</li></ol>
-            <p class="small ab-note">Objek 3D tampil di Assembler Edu (situs lain), bukan di dalam game. Gambar 3D di halaman ini hanya ilustrasi yang bisa kamu putar.</p></div>`;
+          root.innerHTML = `${head('Panduan 3D Nyata', '3d', 'Lima langkah mudah melihat objek Pythagoras dalam 3D.')}<div class="x3-body scrollbox x3-guide"><ol>
+            <li><i>▶</i><div><b>Jalankan</b><span>Tekan <em>Jalankan 3D Nyata</em>. Halaman Assembler Edu terbuka di tab baru.</span></div></li>
+            <li><i>📱</i><div><b>Pakai HP</b><span>Buka <em>Kode QR AR</em>, pilih satu QR, lalu pindai dengan kamera HP lain.</span></div></li>
+            <li><i>🔗</i><div><b>Khusus guru</b><span>Buka <em>Atur Tautan</em> untuk menambah dan memilih tautan aktif. Semua siswa memakai tautan itu.</span></div></li>
+            <li><i>⬇</i><div><b>Unggah dan unduh QR</b><span>Siapa saja boleh mengunggah dan mengunduh QR. Hanya pengunggah atau guru yang bisa menghapus.</span></div></li>
+            <li><i>↩</i><div><b>Lanjut belajar</b><span>Kembali ke <em>Eksplorasi dengan Edukasi</em> untuk Geser Sisi sampai Jalur Belajar.</span></div></li></ol>
+            <p class="x3-gnote">💡 Objek 3D tampil di situs Assembler Edu, bukan di dalam game. Gambar 3D di halaman ini hanya ilustrasi yang bisa kamu putar.</p></div>`;
         };
 
         function draw() {

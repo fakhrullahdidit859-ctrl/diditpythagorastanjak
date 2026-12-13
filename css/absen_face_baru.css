@@ -56,3 +56,7 @@ body[data-screen="absen"] #abRoot:has(#fcRoot) .abx-nav{grid-column:1;grid-row:1
 
 .fc-ic{font-style:normal;font-size:1.35rem;line-height:1;filter:drop-shadow(0 2px 0 #0003)}.fc-st b{font-weight:800}
 #abRoot:has(#fcRoot) .ab-sum{align-self:start}#abRoot:has(#fcRoot) .ab-sum .pill{height:auto}
+/* Tanggal dan Kelas SMP selebar panel, tombol kelas tidak keluar bingkai */
+#abRoot:has(#fcRoot) .ab-body>.ab-bar{grid-template-columns:minmax(0,1fr)}
+#abRoot:has(#fcRoot) .ab-bar .ab-f{grid-template-columns:minmax(0,1fr)}
+#abRoot:has(#fcRoot) .ab-bar .ab-f .pp-pick{min-width:0;max-width:100%;box-sizing:border-box;min-height:34px;padding:3px 8px;font-size:.76rem;gap:6px}

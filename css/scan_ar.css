@@ -128,3 +128,7 @@ body[data-screen="scan_ar"] .sar-wrap { width: min(1040px, 96vw); max-width: non
 .sar-cell{position:relative}.sar-cell .sar-tile{width:100%}
 .sar-del{position:absolute;left:-4px;top:-6px;z-index:2;width:30px;height:30px;border-radius:50%;border:2px solid #3a2012;background:linear-gradient(#ff8a7a,#d9483a);color:#fff;font-size:.9rem;line-height:1;cursor:pointer;box-shadow:0 2px 0 #3a2012;display:grid;place-items:center;padding:0}
 .sar-del:hover{filter:brightness(1.1);transform:scale(1.08)}
+/* tombol unduh di bawah kode QR */
+.sar-cell{display:flex;flex-direction:column;gap:7px}.sar-cell .sar-tile{flex:1}
+.sar-dl{display:block;text-align:center;font:800 .74rem Nunito,system-ui,sans-serif;padding:4px;border:2px solid #3a2012;border-radius:8px;background:linear-gradient(#8be36b,#3c9d2c);color:#fff;text-decoration:none;text-shadow:0 1px 0 rgba(0,0,0,.45);box-shadow:0 3px 0 #3a2012;cursor:pointer}
+.sar-dl:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2012}

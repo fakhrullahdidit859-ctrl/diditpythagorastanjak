@@ -569,7 +569,7 @@
     };
     return {
       html: '<div class="wrap narrow pp-st"><div class="panel fill pad rt scrollbox" id="msBox"><div id="msA"></div><div id="msV" hidden></div><div id="msB"></div></div></div>',
-      unmount() { pauseVid(); stop && stop(); clearInterval(iv); unlisten(bag); root = null; }
+      unmount() { pauseVid(); stop && stop(); clearInterval(iv); unlisten(bag); root = null; },
       mount(r) {
         root = r; setTitle('Stasiun 1: Misi Mandiri');
         listen(bag, r, 'click', e => { const b = e.target.closest('[data-ms]'); if (b) act(b.dataset.ms); });
@@ -897,7 +897,7 @@
     return {
       html: '<div class="wrap narrow pp-st"><div class="panel fill pad rt scrollbox"><div class="ab-head"><div><h2 class="h-title" style="margin:0">Stasiun Pembelajaran</h2><p class="small" style="margin:0">Pilih stasiun yang sedang kamu kerjakan.</p></div></div>' +
         '<div class="hub-grid">' +
-        card('misi_mandiri', '📖', 'Stasiun 1', 'Misi belajar mandiri: baca, video, eksplorasi, kuis')
+        card('misi_mandiri', '📖', 'Stasiun 1', 'Misi belajar mandiri: baca, video, eksplorasi, kuis') +
         card('puzzle_stasiun', '🧩', 'Stasiun 2', 'Puzzle fisik: unduh PDF, ceklis, nama kelompok') +
         card('lkpd_detektif', '🕵️', 'Stasiun 3', 'LKPD Detektif: kartu dan nilai kelompok') + '</div>' +
         '<div class="row"><button class="btn green" data-go="' + (isGuru() ? 'rotasi' : 'stasiun') + '">' + (isGuru() ? 'Buka Station Rotation' : 'Stasiun Saya') + '</button></div></div></div>',

@@ -38,3 +38,17 @@
 .x3 .x3-go{background:linear-gradient(#5a3a1c,#3b2412);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .x3 .x3-back{border-radius:99px;box-shadow:0 3px 0 #5a3a1c}
 @media (prefers-reduced-motion:reduce){.x3 .x3-nb,.x3 .x3-card{transition:none}}
+/* tombol unduh di galeri QR */
+.x3-cell{display:grid;gap:8px;align-content:start;min-width:0}
+.x3-cell .x3-qr{width:100%;min-width:0}
+.x3-dl{display:block;text-align:center;font-weight:800;font-size:.72rem;padding:4px;border:2px solid #3a2012;border-radius:9px;background:linear-gradient(#8be36b,#3c9d2c);color:#fff;text-decoration:none;text-shadow:0 1px 0 rgba(0,0,0,.45);box-shadow:0 3px 0 #3a2012}
+.x3-dl:active{transform:translateY(2px);box-shadow:0 1px 0 #3a2012}
+/* panduan 3D nyata */
+.x3 .x3-guide ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px}
+.x3 .x3-guide li{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:2px solid #d8a957;border-radius:14px;background:linear-gradient(#fffdf5,#fff0cc);box-shadow:0 3px 0 rgba(120,70,20,.3)}
+.x3 .x3-guide li:last-child{grid-column:1/-1}
+.x3 .x3-guide li>i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1rem;background:linear-gradient(#ffe27a,#ffb83d);border:2px solid #3a2012}
+.x3 .x3-guide li b{display:block;font-size:.95rem;color:#0f6f7a}
+.x3 .x3-guide li span{display:block;font-size:.84rem;line-height:1.4;color:#3a2012}
+.x3 .x3-guide em{font-style:normal;font-weight:800;color:#8f4c30}
+.x3 .x3-gnote{margin:0;padding:8px 11px;border:2px dashed #e0a43a;border-radius:12px;background:#ffe9b0;font-size:.8rem;font-weight:700;color:#5a3a1c}

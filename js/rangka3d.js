@@ -388,7 +388,28 @@
   .r3-go button span.ic{flex:none;font-size:1.8rem;line-height:1}.r3-go button small{display:block;font-weight:700;font-size:.78rem;opacity:.92}
   .r3-go .g1{background:linear-gradient(#4ade80,#16a34a)}.r3-go .g2{background:linear-gradient(#60a5fa,#2563eb)}.r3-go .g3{background:linear-gradient(#ffd34e,#e08a00);color:#4a2c14}.r3-go .g4{background:linear-gradient(#e9c79a,#b07a3c)}
   .r3-go button:focus-visible{outline:4px solid #2f7fd1;outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){.r3-pane{animation:none}.r3-step,.r3-leg button,.r3-go button{transition:none}}`;
+  @media (prefers-reduced-motion:reduce){.r3-pane{animation:none}.r3-step,.r3-leg button,.r3-go button{transition:none}}
+
+  /* tab 2 di layar lebar: huruf kecil, langkah 2 kolom agar tidak perlu digulir */
+  @media (min-width:701px){
+    .r3-calc{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:12px}
+    .r3-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px 8px}
+    .r3-step{gap:8px;padding-left:8px;padding-right:8px}
+    .r3-step.on{padding-top:5px;padding-bottom:5px}
+    .r3-step .n{width:22px;height:22px;font-size:.74rem}
+    .r3-step .t small{font-size:.68rem}
+    .r3-step .f{font-size:.95rem}
+    .r3-ctl{margin-top:8px}
+    .r3-btn{padding:5px 12px;font-size:.84rem}
+    .r3-badge{font-size:.76rem;padding:3px 6px}
+    .r3-dia svg{max-height:34vh}
+  }
+  @media (min-width:701px) and (max-height:760px){
+    .r3{gap:7px}
+    .r3-head{padding:4px 14px}.r3-head h2{font-size:1.1rem}
+    .r3-tabs{padding:3px}.r3-tab{padding:5px 6px;font-size:.86rem}
+    .r3-body{padding:9px}
+  }`;
   function injectCss() {
     if (document.getElementById('r3-css')) return;
     const st = document.createElement('style'); st.id = 'r3-css'; st.textContent = CSS; document.head.appendChild(st);

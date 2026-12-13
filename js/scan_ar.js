@@ -50,7 +50,7 @@
   window.PPAR.lib = Lib;
 
   PP.screens.scan_ar = function () {
-    const tiles = QR.map((q, i) => '<button type="button" class="sar-tile" data-qr="' + q.id + '" style="--i:' + i + '"><span class="sar-qrbox"><img src="assets/ar/qr/' + q.id + '.png" alt="Kode QR ' + esc(q.t) + '" width="96" height="96"></span><b>' + esc(q.t) + '</b></button>').join('');
+    const tiles = QR.map((q, i) => '<div class="sar-cell"><button type="button" class="sar-tile" data-qr="' + q.id + '" style="--i:' + i + '"><span class="sar-qrbox"><img src="assets/ar/qr/' + q.id + '.png" alt="Kode QR ' + esc(q.t) + '" width="96" height="96"></span><b>' + esc(q.t) + '</b></button><a class="sar-dl" href="assets/ar/qr/' + q.id + '.png" download="QR ' + esc(q.t) + '.png" aria-label="Unduh kode QR ' + esc(q.t) + '">⬇ Unduh</a></div>').join('');
     return {
       html: '<div class="wrap sar-wrap"><div class="sar-board">' +
         '<span class="sar-nail n1"></span><span class="sar-nail n2"></span><span class="sar-nail n3"></span><span class="sar-nail n4"></span>' +
@@ -93,9 +93,18 @@
         const saved = q('#sarSaved'), cnt = q('#sarCnt');
         const tileHtml = (it, isNew) => { let svg = ''; try { svg = window.QRMake ? QRMake.svg(it.r, { size: 96 }) : ''; } catch (e) { } return '<button type="button" class="sar-tile sar-saved' + (isNew ? ' new' : '') + '" data-id="' + esc(it.id) + '"><span class="sar-qrbox">' + (svg || '<span class="sar-noqr">QR</span>') + '</span><b>' + esc(it.n) + '</b>' + (isNew ? '<i class="sar-new">Baru</i>' : '') + '</button>'; };
         const delBtn = it => Lib.canDel(it) ? '<button type="button" class="sar-del" data-del="' + esc(it.id) + '" aria-label="Hapus kode QR ' + esc(it.n) + '" title="Hapus">🗑</button>' : '';
-        const bindSaved = () => { if (!saved) return; saved.querySelectorAll('.sar-del').forEach(d => d.onclick = e => { e.stopPropagation(); const id = d.dataset.del, it = Lib.items().find(x => x.id === id); if (!it) return; const go = async () => { await Lib.del(id); renderSaved(); const r = document.getElementById('sarRes'); if (r) r.hidden = true; try { PP.ui.toast('Kode QR dihapus.'); } catch (x) { } }; if (PP.ui && PP.ui.confirm) PP.ui.confirm('Hapus kode QR "' + it.n + '" dari daftar? Kode ini juga hilang dari akun lain.', 'Ya, hapus', go); else go(); });
+        const savePng = it => {
+          let svg = ''; try { svg = QRMake.svg(it.r, { size: 480 }); } catch (e) { }
+          const gagal = () => { try { PP.ui.toast('Kode QR belum bisa diunduh.'); } catch (e) { } };
+          if (!svg) return gagal();
+          if (svg.indexOf('xmlns=') < 0) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+          const im = new Image();
+          im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 560; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 560, 560); x.drawImage(im, 40, 40, 480, 480); const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'QR ' + (String(it.n).replace(/[^\p{L}\p{N} _-]+/gu, ' ').replace(/\s+/g, ' ').trim() || 'AR') + '.png'; document.body.appendChild(a); a.click(); a.remove(); };
+          im.onerror = gagal; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        };
+        const bindSaved = () => { if (!saved) return; saved.querySelectorAll('[data-dl]').forEach(d => d.onclick = () => { const it = Lib.items().find(x => x.id === d.dataset.dl); if (it) savePng(it); }); saved.querySelectorAll('.sar-del').forEach(d => d.onclick = e => { e.stopPropagation(); const id = d.dataset.del, it = Lib.items().find(x => x.id === id); if (!it) return; const go = async () => { await Lib.del(id); renderSaved(); const r = document.getElementById('sarRes'); if (r) r.hidden = true; try { PP.ui.toast('Kode QR dihapus.'); } catch (x) { } }; if (PP.ui && PP.ui.confirm) PP.ui.confirm('Hapus kode QR "' + it.n + '" dari daftar? Kode ini juga hilang dari akun lain.', 'Ya, hapus', go); else go(); });
         saved.querySelectorAll('.sar-saved').forEach(b => b.onclick = () => { const it = Lib.items().find(x => x.id === b.dataset.id); if (!it) return; document.querySelectorAll('.sar-tile.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); show(it.r); }); };
-        const renderSaved = newId => { if (!saved) return; const its = Lib.items().reverse(); if (cnt) cnt.textContent = its.length ? '(' + its.length + ')' : ''; saved.innerHTML = its.length ? its.map(it => '<div class="sar-cell">' + tileHtml(it, it.id === newId) + delBtn(it) + '</div>').join('') : '<p class="sar-empty">Belum ada. Pindai atau unggah kode QR, nanti tersimpan di sini.</p>'; bindSaved(); };
+        const renderSaved = newId => { if (!saved) return; const its = Lib.items().reverse(); if (cnt) cnt.textContent = its.length ? '(' + its.length + ')' : ''; saved.innerHTML = its.length ? its.map(it => '<div class="sar-cell">' + tileHtml(it, it.id === newId) + delBtn(it) + '<button type="button" class="sar-dl" data-dl="' + esc(it.id) + '" aria-label="Unduh kode QR ' + esc(it.n) + '">⬇ Unduh</button></div>').join('') : '<p class="sar-empty">Belum ada. Pindai atau unggah kode QR, nanti tersimpan di sini.</p>'; bindSaved(); };
         const remember = raw => { const id = Lib.add(raw); if (id) { renderSaved(id); try { PP.ui && PP.ui.toast && PP.ui.toast('Kode QR baru tersimpan.'); } catch (e) { } } };
         renderSaved(); Lib.pull().then(ch => { if (ch) renderSaved(); return Lib.pushPending(); });
         const onFound = e => { const t = e && e.detail && e.detail.text; if (t && document.body.dataset.screen === 'scan_ar') remember(t); };
@@ -104,7 +113,7 @@
         const f = q('#sarFile');
         if (f) f.onchange = e => { const file = e.target.files && e.target.files[0]; e.target.value = ''; if (file) decode(file); };
         const lab = q('label.sar-card'); if (lab) lab.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f && f.click(); } };
-        document.querySelectorAll('.sar-tile').forEach(b => b.onclick = async () => {
+        document.querySelectorAll('.sar-tile[data-qr]').forEach(b => b.onclick = async () => {
           document.querySelectorAll('.sar-tile.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
           const id = b.dataset.qr;
           try { const r = await fetch('assets/ar/qr/' + id + '.png'); await decode(await r.blob(), 'PPAR:' + id); } catch (e) { show('PPAR:' + id); }
