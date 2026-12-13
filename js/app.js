@@ -35,12 +35,12 @@
   };
   PP.AVORDER = ['boy', 'boy2', 'boy3', 'girl', 'girl2', 'girl3', 'hijab', 'hijab2', 'hijab3'];
   PP.AV_GURU = {
-    guru0: { name: 'Pak Ahmad',  idle: 'guru_laki_0',      walk: ['guru_laki_0',      'guru_laki_1']      },
-    guru1: { name: 'Pak Bima',   idle: 'guru_laki_1',      walk: ['guru_laki_1',      'guru_laki_0']      },
-    guru2: { name: 'Bu Kartini', idle: 'guru_cewek_0',     walk: ['guru_cewek_0',     'guru_cewek_1']     },
-    guru3: { name: 'Bu Fatimah', idle: 'guru_cewek_1',     walk: ['guru_cewek_1',     'guru_cewek_0']     },
-    guru4: { name: 'Pak Guru',   idle: 'guru_laki_kaca_0', walk: ['guru_laki_kaca_0', 'guru_laki_kaca_1'] },
-    guru5: { name: 'Bu Guru',    idle: 'guru_cewek_kaca_0',walk: ['guru_cewek_kaca_0','guru_cewek_kaca_1']}
+    guru0: { name: 'Pak Ahmad',  idle: 'guru_laki_0',      walk: ['guru_laki_0'] },
+    guru1: { name: 'Pak Bima',   idle: 'guru_laki_1',      walk: ['guru_laki_1'] },
+    guru2: { name: 'Bu Kartini', idle: 'guru_cewek_0',     walk: ['guru_cewek_0'] },
+    guru3: { name: 'Bu Fatimah', idle: 'guru_cewek_1',     walk: ['guru_cewek_1'] },
+    guru4: { name: 'Pak Guru',   idle: 'guru_laki_kaca_0', walk: ['guru_laki_kaca_0'] },
+    guru5: { name: 'Bu Guru',    idle: 'guru_cewek_kaca_0',walk: ['guru_cewek_kaca_0'] }
   };
   PP.GURU_ORDER = ['guru0', 'guru1', 'guru2', 'guru3', 'guru4', 'guru5'];
   /* Akun guru = memilih tombol "Guru" di layar awal, ATAU memakai karakter guru. Tanpa PIN. */
@@ -311,8 +311,8 @@
       html: `<div class="splash">
         <div class="sp-bg"></div>
         <div class="cloud k1"></div><div class="cloud k2"></div><div class="cloud k3"></div>
-        <div class="sp-deco d-mill"><img src="assets/img/new/windmill.png" alt=""></div>
-        <div class="sp-deco d-house"><img src="assets/img/new/cottage.png" alt=""></div>
+        <div class="sp-deco d-mill"><img src="assets/img/rumah_melayu.svg" alt="Rumah adat Melayu" onerror="this.onerror=null;this.src='assets/img/new/windmill.png'"></div>
+        <div class="sp-deco d-house"><img src="assets/img/istana_siak.svg" alt="Istana Siak" onerror="this.onerror=null;this.src='assets/img/new/cottage.png'"></div>
         <div class="sp-deco d-t3">${PP.deco.pine()}</div>
         <div class="sp-deco d-t4">${PP.deco.tree('#ffa24a', '#e0791f', '#ffd08a')}</div>
         <div class="sp-deco d-t1">${PP.deco.tree()}</div>
@@ -322,11 +322,12 @@
         <div class="sp-deco d-char d-teacher">${PP.img('guru_cewek_0', 'bob')}</div>
         <div class="sp-deco d-char d-player">${PP.img(me.idle, 'bob b2', 'Karakter pemain')}</div>
         <div class="sparks">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 73) % 100}%;animation-delay:${(i * 0.27) % 4}s"></i>`).join('')}</div>
-        <div class="sp-owl">${PP.img('owl_0', '', 'Burung hantu pemandu')}</div>
+        <div class="sp-owl"><img src="assets/img/burung_hantu.svg" alt="Burung hantu pemandu" draggable="false"></div>
         <div class="sp-main">
-          <h1 class="sp-logo"><span class="sr-only">Petualangan Pythagoras</span>${PP.img('logo', 'logo-img float', 'Petualangan Pythagoras')}</h1>
-          <p class="sp-sub">Matematika SMP/MTs · Teorema Pythagoras</p>
-          <div class="speech" id="spSpeech">Halo, petualang matematika!</div>
+          <p class="sp-tag"><b>Zona Belajar Mandiri</b><span class="sp-jawi" lang="ms-Arab" dir="rtl">زونا بلاجر ماندیري</span><span class="sp-t2">Aplikasi Digital Pythagoras Interaktif<br>berbasis Navigasi Stasiun Rotasi</span></p>
+          <h1 class="sp-logo"><span class="sr-only">ZAPIN — Zona Belajar Mandiri, Aplikasi Digital Pythagoras Interaktif berbasis Navigasi Stasiun Rotasi</span><img class="logo-img zp-emblem" src="assets/img/zapin_lambang.svg" alt="ZAPIN" draggable="false" onerror="this.onerror=null;this.src='assets/img/zapin_lambang.png'"></h1>
+          <p class="sp-sub">Zona Belajar Mandiri · Aplikasi Digital Pythagoras Interaktif · Navigasi Stasiun Rotasi</p>
+          <div class="speech" id="spSpeech">Selamat datang, Ananda! 👋</div>
           ${PPNet.configured() ? `<div class="sp-room-box">
             <label class="sp-room-label">🏫 Kode Ruang Kelas</label>
             <div class="sp-room-row">
@@ -352,8 +353,8 @@
       </div>`,
       mount(root) {
         const owl = PP.$('.sp-owl img', root); let i = 0; const fr = ['owl_0', 'owl_1', 'owl_2', 'owl_1'];
-        const t1 = setInterval(() => { i = (i + 1) % fr.length; owl.src = `assets/img/${fr[i]}.png`; }, 420);
-        const lines = ['Halo, petualang matematika! 👋', 'Ayo kita temukan rahasia Pythagoras! 📐', 'Siap menjelajah semua dunia? 🗺️', 'Jawab soal, kumpulkan bintang! ⭐', 'Jangan menyerah, kamu pasti bisa! 💪'];
+        const t1 = setInterval(() => { /* burung hantu kini gambar vektor beranimasi (css) */ }, 60000);
+        const lines = ['Selamat datang, Ananda! 👋', 'Mari teroka rahasia Pythagoras! 📐', 'Siap berlayar menjelajah ilmu? ⛵', 'Jawab soal, kumpulkan bintang! ⭐', 'Sambil belajar, sambil bersenang hati! 💛'];
         let k = 0; const sp = PP.$('#spSpeech', root);
         const t2 = setInterval(() => { k = (k + 1) % lines.length; sp.textContent = lines[k]; }, 3200);
         this._t = [t1, t2];
@@ -695,6 +696,9 @@
   ];
   const FIN = { spr: ['finish'], l: [94, 82, 10], p: [48, 16, 26] };
 
+  /* ikon peta: pakai vektor baru (js/peta_ikon.js) bila ada, kalau tidak sprite lama */
+  const nodeSpr = (n, id) => (window.PP.nodeArt && PP.nodeArt[id]) ? PP.nodeArt[id]() : n.spr.map(s => PP.img(s)).join('');
+
   function trail(pts, vertical) {
     let d = 'M' + pts[0][0] + ',' + pts[0][1];
     for (let i = 1; i < pts.length; i++) {
@@ -724,12 +728,12 @@
     NODES.forEach((n, i) => {
       const id = i + 1, p = PP.POS[i], dn = S.missionDone(id), lk = !S.missionUnlocked(id), st = dn ? S.data.missions[id].stars : 0;
       h += `<button class="node ${dn ? 'done' : ''} ${lk ? 'locked' : ''} ${next === id ? 'current' : ''}" data-act="pos-open" data-id="${id}" style="${vars(n)}" aria-label="Pos ${id}: ${p.name}${lk ? ' (terkunci)' : ''}">
-        <span class="node-spr ${n.spr.length > 1 ? 'multi' : ''}">${n.spr.map(s => PP.img(s)).join('')}${next === id ? hero : ''}</span>
+        <span class="node-spr ${n.spr.length > 1 && !(PP.nodeArt && PP.nodeArt[id]) ? 'multi' : ''}">${nodeSpr(n, id)}${next === id ? hero : ''}</span>
         <span class="node-tag"><b>${id}</b>${lk ? lockSvg() : ''}<em>${p.name}</em></span>
         <span class="node-stars">${dn ? PP.stars(st) : ''}</span></button>`;
     });
     h += `<button class="node fin ${allDone ? 'current' : 'locked'}" data-act="finish-open" style="${vars(FIN)}" aria-label="FINISH${allDone ? '' : ' (terkunci)'}">
-        <span class="node-spr">${PP.img('finish')}${allDone ? hero : ''}</span><span class="node-tag"><b>★</b>${allDone ? '' : lockSvg()}<em>FINISH</em></span></button>
+        <span class="node-spr">${nodeSpr(FIN, 'fin')}${allDone ? hero : ''}</span><span class="node-tag"><b>★</b>${allDone ? '' : lockSvg()}<em>FINISH</em></span></button>
       </div></div></div>`;
     return {
       html: h,
@@ -753,7 +757,7 @@
   PP.acts['pos-open'] = (el) => {
     const id = +el.dataset.id, p = PP.POS[id - 1], lk = !S.missionUnlocked(id), dn = S.missionDone(id);
     A.sfx('selectPos');
-    PP.ui.modal(`<div class="pos-modal"><div class="pm-pic">${NODES[id - 1].spr.map(s => PP.img(s)).join('')}</div>
+    PP.ui.modal(`<div class="pos-modal"><div class="pm-pic">${nodeSpr(NODES[id - 1], id)}</div>
       <h3>Pos ${id} · ${p.name}</h3><p class="modal-text"><b>Misi:</b> ${p.mission}</p>
       ${lk ? `<p class="err">Terkunci. Selesaikan Pos ${id - 1} terlebih dahulu.</p>` : `<p class="modal-text">${p.intro}</p>`}
       ${dn ? PP.stars(S.data.missions[id].stars) : ''}
@@ -773,7 +777,7 @@
     const dn = S.missionDone(id);
     const intro = {
       label: 'Misi', title: `Pos ${id} dari 6 · ${p.name}`,
-      html: `<div class="pos-head"><div class="pc-pic big">${PP.img(NODES[id - 1].spr[0])}</div>
+      html: `<div class="pos-head"><div class="pc-pic big">${nodeSpr(NODES[id - 1], id)}</div>
           <div><h2 class="h-title">${p.name}</h2><p>${p.mission}</p>${dn ? PP.stars(S.data.missions[id].stars) + ' <span class="pill ok">Selesai</span>' : ''}</div></div>
         ${PP.guide(p.intro)}
         <ol class="how sm"><li><div><b>Baca materi</b><p>Geser dengan tombol Berikutnya atau pilih tab di atas.</p></div></li><li><div><b>Kerjakan tantangan</b><p>${p.kind === 'quick' ? 'Jawab 3 pertanyaan, minimal 2 benar.' : 'Mainkan Game ' + p.game + ' dan raih minimal 1 bintang.'}</p></div></li></ol>`
@@ -841,7 +845,7 @@
     const pr = S.predikat(S.finalScore());
     return {
       html: `<div class="wrap narrowish"><div class="panel fill pad center finish">
-        <div class="fin-banner">${PP.img('finish', 'float')}</div>
+        <div class="fin-banner">${nodeSpr(FIN, 'fin')}</div>
         <h2 class="h-title">Selamat, ${PP.esc(PP.nm())}!</h2>
         <p style="margin:0">Kamu berhasil menaklukkan semua pos dan mencapai garis FINISH.</p>
         <div class="fin-chest">${PP.img('chest_open', 'pop')}</div>
